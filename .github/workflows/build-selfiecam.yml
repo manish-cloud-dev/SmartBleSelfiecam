@@ -1,1 +1,122 @@
+name: Build Android SelfieCam APK
 
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Generate gradle.properties and XML Resources via Base64
+        run: |
+          cat << 'EOF' > gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.enableJetifier=true
+          kotlin.code.style=official
+          EOF
+
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/xml
+          mkdir -p app/src/main/res/values
+
+          # 1. AndroidManifest.xml
+          base64 -di << 'EOF' > app/src/main/AndroidManifest.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFu
+          ZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8
+          dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkNBTUVSQSIg
+          Lz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9u
+          LlJFQ09SRF9BVURJTyIgLz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJvaWQ6bmFtZT0iYW5k
+          cm9pZC5wZXJtaXNzaW9uLldBS0VfTE9DSyIgLz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJv
+          aWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLldSSVRFX0VYVEVSTkFMX1NUT1JBR0UiIGFuZHJv
+          aWQ6bWF4U2RrVmVyc2lvbj0iMjgiIC8+CiAgICA8dXNlcy1mZWF0dXJlIGFuZHJvaWQ6bmFtZT0i
+          YW5kcm9pZC5oYXJkd2FyZS5jYW1lcmEuYW55IiAvPgogICAgPGFwcGxpY2F0aW9uCiAgICAgICAg
+          YW5kcm9pZDphbGxvd0JhY2t1cD0idHJ1ZSIKICAgICAgICBhbmRyb2lkOmxhYmVsPSJAc3RyaW5n
+          L2FwcF9uYW1lIgogICAgICAgIGFuZHJvaWQ6dGhlbWU9IkBzdHlsZS9UaGVtZS5BcHBDb21wYXQu
+          Tm9BY3Rpb25CYXIiPgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAgICBhbmRyb2lkOm5hbWU9
+          Ii5NYWluQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiCiAgICAg
+          ICAgICAgIGFuZHJvaWQ6c2hvd1doZW5Mb2NrZWQ9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6
+          dHVyblNjcmVlbk9uPSJ0cnVlIgogICAgICAgICAgICBhbmRyb2lkOmxhdW5jaE1vZGU9InNpbmds
+          ZVRvcCI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAgICAgPGFjdGlv
+          biBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgogICAgICAgICAg
+          ICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFV
+          TkNIRVIiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5
+          PgogICAgICAgIDxzZXJ2aWNlCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLlNlbGZpZUJ1dHRv
+          blNlcnZpY2UiCiAgICAgICAgICAgIGFuZHJvaWQ6cGVybWlzc2lvbj0iYW5kcm9pZC5wZXJtaXNz
+          aW9uLkJJTkRfQUNDRVNTSUJJTElUWV9TRVJWSUNFIgogICAgICAgICAgICBhbmRyb2lkOmV4cG9y
+          dGVkPSJ0cnVlIj4KICAgICAgICAgICAgPGludGVudC1maWx0ZXI+CiAgICAgICAgICAgICAgICA8
+          YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5hY2Nlc3NpYmlsaXR5c2VydmljZS5BY2Nlc3Np
+          YmlsaXR5U2VydmljZSIgLz4KICAgICAgICAgICAgPC9pbnRlbnQtZmlsdGVyPgogICAgICAgICAg
+          ICA8bWV0YS1kYXRhCiAgICAgICAgICAgICAgICBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuYWNjZXNz
+          aWJpbGl0eXNlcnZpY2UiCiAgICAgICAgICAgICAgICBhbmRyb2lkOnJlc291cmNlPSJAeG1sL2Fj
+          Y2Vzc2liaWxpdHlfc2VydmljZV9jb25maWciIC8+CiAgICAgICAgPC9zZXJ2aWNlPgogICAgPC9h
+          cHBsaWNhdGlvbj4KPC9tYW5pZmVzdD4=
+          EOF
+
+          # 2. activity_main.xml
+          base64 -di << 'EOF' > app/src/main/res/layout/activity_main.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZyYW1lTGF5b3V0IHhtbG5z
+          OmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAg
+          IGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICBhbmRyb2lkOmxheW91dF9o
+          ZWlnaHQ9Im1hdGNoX3BhcmVudCIKICAgIGFuZHJvaWQ6YmFja2dyb3VuZD0iIzAwMDAwMCI+CiAg
+          ICA8YW5kcm9pZHguY2FtZXJhLnZpZXcuUHJldmlld1ZpZXcKICAgICAgICBhbmRyb2lkOmlkPSJA
+          K2lkL3ByZXZpZXdWaWV3IgogICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJl
+          bnQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJtYXRjaF9wYXJlbnQiIC8+CiAgICA8
+          VGV4dFZpZXcKICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL3N0YXR1c1RleHQiCiAgICAgICAgYW5k
+          cm9pZDpsYXlvdXRfd2lkdGg9IndyYXBfY29udGVudCIKICAgICAgICBhbmRyb2lkOmxheW91dF9o
+          ZWlnaHQ9IndyYXBfY29udGVudCIKICAgICAgICBhbmRyb2lkOmxheW91dF9ncmF2aXR5PSJ0b3B8
+          Y2VudGVyX2hvcml6b250YWwiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfbWFyZ2luVG9wPSI0OGRw
+          IgogICAgICAgIGFuZHJvaWQ6YmFja2dyb3VuZD0iI0FBMDAwMDAwIgogICAgICAgIGFuZHJvaWQ6
+          cGFkZGluZz0iMTJkcCIKICAgICAgICBhbmRyb2lkOnRleHQ9IklOSVRJQUxJWklORyIKICAgICAg
+          ICBhbmRyb2lkOnRleHRDb2xvcj0iI0ZGRkZGRiIKICAgICAgICBhbmRyb2lkOnRleHRTaXplPSIx
+          NnNwIgogICAgICAgIGFuZHJvaWQ6dGV4dFN0eWxlPSJib2xkIiAvPgo8L0ZyYW1lTGF5b3V0Pg==
+          EOF
+
+          # 3. accessibility_service_config.xml
+          base64 -di << 'EOF' > app/src/main/res/xml/accessibility_service_config.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPGFjY2Vzc2liaWxpdHktc2Vy
+          dmljZSB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2Fu
+          ZHJvaWQiCiAgICBhbmRyb2lkOmFjY2Vzc2liaWxpdHlGZWVkYmFja1R5cGU9ImZlZWRiYWNrR2Vu
+          ZXJpYyIKICAgIGFuZHJvaWQ6YWNjZXNzaWJpbGl0eUZsYWdzPSJmbGFnUmVxdWVzdEZpbHRlcktl
+          eUV2ZW50cyIKICAgIGFuZHJvaWQ6Y2FuUmVxdWVzdEZpbHRlcktleUV2ZW50cz0idHJ1ZSIKICAg
+          IGFuZHJvaWQ6ZGVzY3JpcHRpb249IkBzdHJpbmcvYWNjZXNzaWJpbGl0eV9kZXNjIgogICAgYW5k
+          cm9pZDpub3RpZmljYXRpb25UaW1lb3V0PSIxMDAiIC8+
+          EOF
+
+          # 4. strings.xml
+          base64 -di << 'EOF' > app/src/main/res/values/strings.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxz
+          dHJpbmcgbmFtZT0iYXBwX25hbWUiPlNlbGZpZUNhbTwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1l
+          PSJhY2Nlc3NpYmlsaXR5X2Rlc2MiPkNhdGNoZXMgQmx1ZXRvb3RoIHNlbGZpZSBzdGljayBjbGlj
+          a3MgdG8gbGF1bmNoIGFuZCBjb250cm9sIHZpZGVvIHJlY29yZGluZy48L3N0cmluZz4KPC9yZXNv
+          dXJjZXM+
+          EOF
+
+          # Validate all generated XML files
+          python3 -c 'import xml.etree.ElementTree as ET; [ET.parse(f) for f in ["app/src/main/AndroidManifest.xml", "app/src/main/res/layout/activity_main.xml", "app/src/main/res/xml/accessibility_service_config.xml", "app/src/main/res/values/strings.xml"]]'
+
+      - name: Setup Gradle & Build Debug APK
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: Assemble Debug APK
+        run: gradle assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SelfieCam-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
