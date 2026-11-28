@@ -1,8 +1,8 @@
 name: Build Android SelfieCam APK
 
 on:
-  #push:
-  #  branches: [ main, master ]
+  push:
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
