@@ -39,7 +39,7 @@ class MainActivity : AppCompatActivity() {
     // 350ms Debounce & Double-Click State Machine
     private val clickHandler = Handler(Looper.getMainLooper())
     private var clickCount = 0
-    private val clickTimeoutMs = 350L
+    private val clickTimeoutMs = 450L
 
     private val singleClickRunnable = Runnable {
         if (clickCount == 1) {
