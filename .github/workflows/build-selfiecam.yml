@@ -32,19 +32,79 @@ jobs:
           mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/res/values
 
-          # 1. AndroidManifest.xml
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkNBTUVSQSIgLz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLlJFQ09SRF9BVURJTyIgLz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLldBS0VfTE9DSyIgLz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLldSSVRFX0VYVEVSTkFMX1NUT1JBR0UiIGFuZHJvaWQ6bWF4U2RrVmVyc2lvbj0iMjgiIC8+CiAgICA8dXNlcy1mZWF0dXJlIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5oYXJkd2FyZS5jYW1lcmEuYW55IiAvPgogICAgPGFwcGxpY2F0aW9uCiAgICAgICAgYW5kcm9pZDphbGxvd0JhY2t1cD0idHJ1ZSIKICAgICAgICBhbmRyb2lkOmxhYmVsPSJAc3RyaW5nL2FwcF9uYW1lIgogICAgICAgIGFuZHJvaWQ6dGhlbWU9IkBzdHlsZS9UaGVtZS5BcHBDb21wYXQuTm9BY3Rpb25CYXIiPgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAgICBhbmRyb2lkOm5hbWU9Ii5NYWluQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6c2hvd1doZW5Mb2NrZWQ9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6dHVyblNjcmVlbk9uPSJ0cnVlIgogICAgICAgICAgICBhbmRyb2lkOmxhdW5jaE1vZGU9InNpbmdsZVRvcCI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgogICAgICAgICAgICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFVTkNIRVIiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgogICAgICAgIDxzZXJ2aWNlCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLlNlbGZpZUJ1dHRvblNlcnZpY2UiCiAgICAgICAgICAgIGFuZHJvaWQ6cGVybWlzc2lvbi5CSU5EX0FDQ0VTU0lCSUxJVFlfU0VSVklDRSIKICAgICAgICAgICAgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuYWNjZXNzaWJpbGl0eXNlcnZpY2UuQWNjZXNzaWJpbGl0eVNlcnZpY2UiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgPG1ldGEtZGF0YQogICAgICAgICAgICAgICAgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmFjY2Vzc2liaWxpdHlzZXJ2aWNlIgogICAgICAgICAgICAgICAgYW5kcm9pZDpyZXNvdXJjZT0iQHhtbC9hY2Nlc3NpYmlsaXR5X3NlcnZpY2VfY29uZmlnIiAvPgogICAgICAgIDwvc2VydmljZT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+" | base64 -d > app/src/main/AndroidManifest.xml
+          # 1. AndroidManifest.xml (76-char wrapped Base64)
+          base64 -d << 'EOF' > app/src/main/AndroidManifest.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFu
+          ZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8
+          dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkNBTUVSQSIg
+          Lz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9u
+          LlJFQ09SRF9BVURJTyIgLz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJvaWQ6bmFtZT0iYW5k
+          cm9pZC5wZXJtaXNzaW9uLldBS0VfTE9DSyIgLz4KICAgIDx1c2VzLXBlcm1pc3NzaW9uIGFuZHJv
+          aWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLldSSVRFX0VYVEVSTkFMX1NUT1JBR0UiIGFuZHJv
+          aWQ6bWF4U2RrVmVyc2lvbj0iMjgiIC8+CiAgICA8dXNlcy1mZWF0dXJlIGFuZHJvaWQ6bmFtZT0i
+          YW5kcm9pZC5oYXJkd2FyZS5jYW1lcmEuYW55IiAvPgogICAgPGFwcGxpY2F0aW9uCiAgICAgICAg
+          YW5kcm9pZDphbGxvd0JhY2t1cD0idHJ1ZSIKICAgICAgICBhbmRyb2lkOmxhYmVsPSJAc3RyaW5n
+          L2FwcF9uYW1lIgogICAgICAgIGFuZHJvaWQ6dGhlbWU9IkBzdHlsZS9UaGVtZS5BcHBDb21wYXQu
+          Tm9BY3Rpb25CYXIiPgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAgICBhbmRyb2lkOm5hbWU9
+          Ii5NYWluQWN0aXZpdHkiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiCiAgICAg
+          ICAgICAgIGFuZHJvaWQ6c2hvd1doZW5Mb2NrZWQ9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6
+          dHVyblNjcmVlbk9uPSJ0cnVlIgogICAgICAgICAgICBhbmRyb2lkOmxhdW5jaE1vZGU9InNpbmds
+          ZVRvcCI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAgICAgPGFjdGlv
+          biBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgogICAgICAgICAg
+          ICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFV
+          TkNIRVIiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5
+          PgogICAgICAgIDxzZXJ2aWNlCiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLlNlbGZpZUJ1dHRv
+          blNlcnZpY2UiCiAgICAgICAgICAgIGFuZHJvaWQ6cGVybWlzc2lvbi5CSU5EX0FDQ0VTU0lCSUxJ
+          VFlfU0VSVklDRSIKICAgICAgICAgICAgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSI+CiAgICAgICAg
+          ICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9
+          ImFuZHJvaWQuYWNjZXNzaWJpbGl0eXNlcnZpY2UuQWNjZXNzaWJpbGl0eVNlcnZpY2UiIC8+CiAg
+          ICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgPG1ldGEtZGF0YQogICAgICAg
+          ICAgICAgICAgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmFjY2Vzc2liaWxpdHlzZXJ2aWNlIgogICAg
+          ICAgICAgICAgICAgYW5kcm9pZDpyZXNvdXJjZT0iQHhtbC9hY2Nlc3NpYmlsaXR5X3NlcnZpY2Vf
+          Y29uZmlnIiAvPgogICAgICAgIDwvc2VydmljZT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZl
+          c3Q+
+          EOF
 
-          # 2. activity_main.xml
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZyYW1lTGF5b3V0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICBhbmRyb2lkOmxheW91dF9oZWlnaHQ9Im1hdGNoX3BhcmVudCIKICAgIGFuZHJvaWQ6YmFja2dyb3VuZD0iIzAwMDAwMCI+CiAgICA8YW5kcm9pZHguY2FtZXJhLnZpZXcuUHJldmlld1ZpZXcKICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL3ByZXZpZXdWaWV3IgogICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJtYXRjaF9wYXJlbnQiIC8+CiAgICA8VGV4dFZpZXcKICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL3N0YXR1c1RleHQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfd2lkdGg9IndyYXBfY29udGVudCIKICAgICAgICBhbmRyb2lkOmxheW91dF9oZWlnaHQ9IndyYXBfY29udGVudCIKICAgICAgICBhbmRyb2lkOmxheW91dF9ncmF2aXR5PSJ0b3B8Y2VudGVyX2hvcml6b250YWwiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfbWFyZ2luVG9wPSI0OGRwIgogICAgICAgIGFuZHJvaWQ6YmFja2dyb3VuZD0iI0FBMDAwMDAwIgogICAgICAgIGFuZHJvaWQ6cGFkZGluZz0iMTJkcCIKICAgICAgICBhbmRyb2lkOnRleHQ9IklOSVRJQUxJWklORyIKICAgICAgICBhbmRyb2lkOnRleHRDb2xvcj0iI0ZGRkZGRiIKICAgICAgICBhbmRyb2lkOnRleHRTaXplPSIxNnNwIgogICAgICAgIGFuZHJvaWQ6dGV4dFN0eWxlPSJib2xkIiAvPgo8L0ZyYW1lTGF5b3V0Pg==" | base64 -d > app/src/main/res/layout/activity_main.xml
+          # 2. activity_main.xml (76-char wrapped Base64)
+          base64 -d << 'EOF' > app/src/main/res/layout/activity_main.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZyYW1lTGF5b3V0IHhtbG5z
+          OmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAg
+          IGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICBhbmRyb2lkOmxheW91dF9o
+          ZWlnaHQ9Im1hdGNoX3BhcmVudCIKICAgIGFuZHJvaWQ6YmFja2dyb3VuZD0iIzAwMDAwMCI+CiAg
+          ICA8YW5kcm9pZHguY2FtZXJhLnZpZXcuUHJldmlld1ZpZXcKICAgICAgICBhbmRyb2lkOmlkPSJA
+          K2lkL3ByZXZpZXdWaWV3IgogICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJl
+          bnQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJtYXRjaF9wYXJlbnQiIC8+CiAgICA8
+          VGV4dFZpZXcKICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL3N0YXR1c1RleHQiCiAgICAgICAgYW5k
+          cm9pZDpsYXlvdXRfd2lkdGg9IndyYXBfY29udGVudCIKICAgICAgICBhbmRyb2lkOmxheW91dF9o
+          ZWlnaHQ9IndyYXBfY29udGVudCIKICAgICAgICBhbmRyb2lkOmxheW91dF9ncmF2aXR5PSJ0b3B8
+          Y2VudGVyX2hvcml6b250YWwiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfbWFyZ2luVG9wPSI0OGRw
+          IgogICAgICAgIGFuZHJvaWQ6YmFja2dyb3VuZD0iI0FBMDAwMDAwIgogICAgICAgIGFuZHJvaWQ6
+          cGFkZGluZz0iMTJkcCIKICAgICAgICBhbmRyb2lkOnRleHQ9IklOSVRJQUxJWklORyIKICAgICAg
+          ICBhbmRyb2lkOnRleHRDb2xvcj0iI0ZGRkZGRiIKICAgICAgICBhbmRyb2lkOnRleHRTaXplPSIx
+          NnNwIgogICAgICAgIGFuZHJvaWQ6dGV4dFN0eWxlPSJib2xkIiAvPgo8L0ZyYW1lTGF5b3V0Pg==
+          EOF
 
-          # 3. accessibility_service_config.xml
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPGFjY2Vzc2liaWxpdHktc2VydmljZSB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiCiAgICBhbmRyb2lkOmFjY2Vzc2liaWxpdHlGZWVkYmFja1R5cGU9ImZlZWRiYWNrR2VuZXJpYyIKICAgIGFuZHJvaWQ6YWNjZXNzaWJpbGl0eUZsYWdzPSJmbGFnUmVxdWVzdEZpbHRlcktleUV2ZW50cyIKICAgIGFuZHJvaWQ6Y2FuUmVxdWVzdEZpbHRlcktleUV2ZW50cz0idHJ1ZSIKICAgIGFuZHJvaWQ6ZGVzY3JpcHRpb249IkBzdHJpbmcvYWNjZXNzaWJpbGl0eV9kZXNjIgogICAgYW5kcm9pZDpub3RpZmljYXRpb25UaW1lb3V0PSIxMDAiIC8+" | base64 -d > app/src/main/res/xml/accessibility_service_config.xml
+          # 3. accessibility_service_config.xml (76-char wrapped Base64)
+          base64 -d << 'EOF' > app/src/main/res/xml/accessibility_service_config.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPGFjY2Vzc2liaWxpdHktc2Vy
+          dmljZSB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2Fu
+          ZHJvaWQiCiAgICBhbmRyb2lkOmFjY2Vzc2liaWxpdHlGZWVkYmFja1R5cGU9ImZlZWRiYWNrR2Vu
+          ZXJpYyIKICAgIGFuZHJvaWQ6YWNjZXNzaWJpbGl0eUZsYWdzPSJmbGFnUmVxdWVzdEZpbHRlcktl
+          eUV2ZW50cyIKICAgIGFuZHJvaWQ6Y2FuUmVxdWVzdEZpbHRlcktleUV2ZW50cz0idHJ1ZSIKICAg
+          IGFuZHJvaWQ6ZGVzY3JpcHRpb249IkBzdHJpbmcvYWNjZXNzaWJpbGl0eV9kZXNjIgogICAgYW5k
+          cm9pZDpub3RpZmljYXRpb25UaW1lb3V0PSIxMDAiIC8+
+          EOF
 
-          # 4. strings.xml
-          echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPlNlbGZpZUNhbTwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJhY2Nlc3NpYmlsaXR5X2Rlc2MiPkNhdGNoZXMgQmx1ZXRvb3RoIHNlbGZpZSBzdGljayBjbGlja3MgdG8gbGF1bmNoIGFuZCBjb250cm9sIHZpZGVvIHJlY29yZGluZy48L3N0cmluZz4KPC9yZXNvdXJjZXM+" | base64 -d > app/src/main/res/values/strings.xml
+          # 4. strings.xml (76-char wrapped Base64)
+          base64 -d << 'EOF' > app/src/main/res/values/strings.xml
+          PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxz
+          dHJpbmcgbmFtZT0iYXBwX25hbWUiPlNlbGZpZUNhbTwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1l
+          PSJhY2Nlc3NpYmlsaXR5X2Rlc2MiPkNhdGNoZXMgQmx1ZXRvb3RoIHNlbGZpZSBzdGljayBjbGlj
+          a3MgdG8gbGF1bmNoIGFuZCBjb250cm9sIHZpZGVvIHJlY29yZGluZy48L3N0cmluZz4KPC9yZXNv
+          dXJjZXM+
+          EOF
 
-          # Validate all generated XML files using Python's built-in XML parser
+          # Validate all generated XML files
           python3 -c 'import xml.etree.ElementTree as ET; [ET.parse(f) for f in ["app/src/main/AndroidManifest.xml", "app/src/main/res/layout/activity_main.xml", "app/src/main/res/xml/accessibility_service_config.xml", "app/src/main/res/values/strings.xml"]]'
 
       - name: Setup Gradle & Build Debug APK
