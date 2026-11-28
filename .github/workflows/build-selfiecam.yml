@@ -44,8 +44,8 @@ jobs:
           # 4. strings.xml
           echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPlNlbGZpZUNhbTwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJhY2Nlc3NpYmlsaXR5X2Rlc2MiPkNhdGNoZXMgQmx1ZXRvb3RoIHNlbGZpZSBzdGljayBjbGlja3MgdG8gbGF1bmNoIGFuZCBjb250cm9sIHZpZGVvIHJlY29yZGluZy48L3N0cmluZz4KPC9yZXNvdXJjZXM+" | base64 -d > app/src/main/res/values/strings.xml
 
-          # Validate all generated XML files before Gradle runs
-          xmllint --noout app/src/main/AndroidManifest.xml app/src/main/res/layout/activity_main.xml app/src/main/res/xml/accessibility_service_config.xml app/src/main/res/values/strings.xml
+          # Validate all generated XML files using Python's built-in XML parser
+          python3 -c 'import xml.etree.ElementTree as ET; [ET.parse(f) for f in ["app/src/main/AndroidManifest.xml", "app/src/main/res/layout/activity_main.xml", "app/src/main/res/xml/accessibility_service_config.xml", "app/src/main/res/values/strings.xml"]]'
 
       - name: Setup Gradle & Build Debug APK
         uses: gradle/actions/setup-gradle@v3
