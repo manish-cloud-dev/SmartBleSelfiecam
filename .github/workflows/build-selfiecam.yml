@@ -32,7 +32,7 @@ jobs:
           mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/res/values
 
-          # 1. AndroidManifest.xml (76-char wrapped Base64)
+          # 1. AndroidManifest.xml
           base64 -d << 'EOF' > app/src/main/AndroidManifest.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFu
           ZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8
@@ -65,7 +65,7 @@ jobs:
           c3Q+
           EOF
 
-          # 2. activity_main.xml (76-char wrapped Base64)
+          # 2. activity_main.xml
           base64 -d << 'EOF' > app/src/main/res/layout/activity_main.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZyYW1lTGF5b3V0IHhtbG5z
           OmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAg
@@ -84,7 +84,7 @@ jobs:
           NnNwIgogICAgICAgIGFuZHJvaWQ6dGV4dFN0eWxlPSJib2xkIiAvPgo8L0ZyYW1lTGF5b3V0Pg==
           EOF
 
-          # 3. accessibility_service_config.xml (76-char wrapped Base64)
+          # 3. accessibility_service_config.xml
           base64 -d << 'EOF' > app/src/main/res/xml/accessibility_service_config.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPGFjY2Vzc2liaWxpdHktc2Vy
           dmljZSB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2Fu
@@ -95,7 +95,7 @@ jobs:
           cm9pZDpub3RpZmljYXRpb25UaW1lb3V0PSIxMDAiIC8+
           EOF
 
-          # 4. strings.xml (76-char wrapped Base64)
+          # 4. strings.xml
           base64 -d << 'EOF' > app/src/main/res/values/strings.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxz
           dHJpbmcgbmFtZT0iYXBwX25hbWUiPlNlbGZpZUNhbTwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1l
