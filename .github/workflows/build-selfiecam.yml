@@ -32,8 +32,8 @@ jobs:
           mkdir -p app/src/main/res/xml
           mkdir -p app/src/main/res/values
 
-          # 1. AndroidManifest.xml
-          base64 -d << 'EOF' > app/src/main/AndroidManifest.xml
+          # 1. AndroidManifest.xml (-i ignores YAML indentation spaces)
+          base64 -di << 'EOF' > app/src/main/AndroidManifest.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFu
           ZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8
           dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLkNBTUVSQSIg
@@ -66,7 +66,7 @@ jobs:
           EOF
 
           # 2. activity_main.xml
-          base64 -d << 'EOF' > app/src/main/res/layout/activity_main.xml
+          base64 -di << 'EOF' > app/src/main/res/layout/activity_main.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPEZyYW1lTGF5b3V0IHhtbG5z
           OmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAg
           IGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICBhbmRyb2lkOmxheW91dF9o
@@ -85,7 +85,7 @@ jobs:
           EOF
 
           # 3. accessibility_service_config.xml
-          base64 -d << 'EOF' > app/src/main/res/xml/accessibility_service_config.xml
+          base64 -di << 'EOF' > app/src/main/res/xml/accessibility_service_config.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPGFjY2Vzc2liaWxpdHktc2Vy
           dmljZSB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2Fu
           ZHJvaWQiCiAgICBhbmRyb2lkOmFjY2Vzc2liaWxpdHlGZWVkYmFja1R5cGU9ImZlZWRiYWNrR2Vu
@@ -96,7 +96,7 @@ jobs:
           EOF
 
           # 4. strings.xml
-          base64 -d << 'EOF' > app/src/main/res/values/strings.xml
+          base64 -di << 'EOF' > app/src/main/res/values/strings.xml
           PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxz
           dHJpbmcgbmFtZT0iYXBwX25hbWUiPlNlbGZpZUNhbTwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1l
           PSJhY2Nlc3NpYmlsaXR5X2Rlc2MiPkNhdGNoZXMgQmx1ZXRvb3RoIHNlbGZpZSBzdGljayBjbGlj
